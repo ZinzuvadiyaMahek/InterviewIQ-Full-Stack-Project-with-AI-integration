@@ -1,0 +1,725 @@
+.all-interviews-page {
+    min-height: 100vh;
+    padding: 24px 28px 30px;
+    background:
+        radial-gradient(ellipse at 50% 0, rgb(232 229 255 / 60%), transparent 48%),
+        #f8f8fd;
+    color: #14162f;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    .all-interviews-content {
+        width: min(100%, 1068px);
+        margin: 0 auto;
+    }
+
+    .all-interviews-hero {
+        position: relative;
+        display: flex;
+        min-height: 165px;
+        align-items: center;
+        justify-content: space-between;
+        overflow: hidden;
+        margin-bottom: 12px;
+    }
+
+    .hero-copy {
+        position: relative;
+        z-index: 1;
+    }
+
+    .back-home-link {
+        display: inline-flex;
+        min-height: 36px;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 9px;
+        padding: 0 13px;
+        border: 1px solid #684bff;
+        border-radius: 999px;
+        color: #3920d5;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 150ms ease, color 150ms ease;
+
+        &:hover {
+            background: #684bff;
+            color: #fff;
+        }
+
+        &:focus-visible {
+            outline: 3px solid rgb(104 75 255 / 24%);
+            outline-offset: 3px;
+        }
+
+        svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+    }
+
+    h1 {
+        margin: 0;
+        font-size: clamp(29px, 3.5vw, 37px);
+        font-weight: 750;
+        letter-spacing: -1.6px;
+        line-height: 1.12;
+
+        span {
+            color: #5735ff;
+        }
+    }
+
+    .hero-copy > p {
+        margin-top: 9px;
+        color: #323650;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .reports-art {
+        position: relative;
+        width: min(38%, 380px);
+        height: 135px;
+        align-self: flex-end;
+        overflow: hidden;
+        border-radius: 13px;
+        background: linear-gradient(115deg, rgb(244 242 255 / 10%), #e9e5ff 75%);
+
+        &::before {
+            position: absolute;
+            right: -25px;
+            bottom: -82px;
+            width: 380px;
+            height: 180px;
+            border-radius: 50% 50% 0 0;
+            background: linear-gradient(115deg, #d6d1ff, #b6aaff);
+            content: "";
+            transform: rotate(-9deg);
+        }
+    }
+
+    .art-hill {
+        position: absolute;
+        bottom: -72px;
+        z-index: 1;
+        width: 285px;
+        height: 166px;
+        border-radius: 50% 50% 0 0;
+        transform: rotate(-17deg);
+
+        &.art-hill-back {
+            right: 30px;
+            background: rgb(137 115 255 / 17%);
+        }
+
+        &.art-hill-front {
+            right: 120px;
+            bottom: -69px;
+            width: 230px;
+            height: 140px;
+            background: #c6bdff;
+            transform: rotate(12deg);
+        }
+    }
+
+    .art-document {
+        position: absolute;
+        top: 13px;
+        right: 90px;
+        z-index: 2;
+        width: 102px;
+        height: 119px;
+        border: 2px solid #a798ff;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #fff, #f3f1ff);
+        box-shadow: 7px 8px 0 #755bff, 0 8px 20px rgb(65 45 185 / 15%);
+        transform: rotate(6deg);
+    }
+
+    .art-avatar {
+        position: absolute;
+        top: 17px;
+        left: 18px;
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        background: #9b8cff;
+
+        &::after {
+            position: absolute;
+            right: 4px;
+            bottom: 4px;
+            left: 4px;
+            height: 8px;
+            border-radius: 8px 8px 5px 5px;
+            background: #7058ed;
+            content: "";
+        }
+    }
+
+    .art-line {
+        position: absolute;
+        left: 48px;
+        height: 5px;
+        border-radius: 5px;
+        background: #c4bdff;
+
+        &.art-line-one {
+            top: 23px;
+            width: 34px;
+        }
+
+        &.art-line-two {
+            top: 33px;
+            width: 27px;
+        }
+
+        &.art-line-three {
+            top: 57px;
+            left: 18px;
+            width: 66px;
+        }
+
+        &.art-line-four {
+            top: 68px;
+            left: 18px;
+            width: 58px;
+        }
+
+        &.art-line-five {
+            top: 79px;
+            left: 18px;
+            width: 43px;
+        }
+    }
+
+    .art-success {
+        position: absolute;
+        top: 79px;
+        right: 70px;
+        z-index: 3;
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 3px solid #fff;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #7757ff, #4522e5);
+        box-shadow: 0 4px 12px rgb(56 33 189 / 20%);
+        color: #fff;
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+    .art-sparkle,
+    .art-check {
+        position: absolute;
+        z-index: 2;
+        color: #5735ff;
+        font-weight: 700;
+    }
+
+    .art-sparkle {
+        top: 27px;
+        left: 7px;
+        font-size: 26px;
+    }
+
+    .art-check {
+        font-size: 24px;
+        transform: rotate(-45deg);
+    }
+
+    .art-check-left {
+        bottom: 6px;
+        left: 40px;
+        opacity: 0.45;
+    }
+
+    .art-check-right {
+        top: 20px;
+        right: 26px;
+    }
+
+    .reports-total {
+        position: relative;
+        display: flex;
+        min-height: 73px;
+        align-items: center;
+        gap: 17px;
+        overflow: hidden;
+        margin-bottom: 14px;
+        padding: 12px 23px;
+        border: 1px solid #e0dcff;
+        border-radius: 13px;
+        background:
+            radial-gradient(ellipse at 92% 140%, #c1b6ff 0 20%, transparent 20.5%),
+            radial-gradient(ellipse at 82% 150%, #d2ccff 0 19%, transparent 19.5%),
+            linear-gradient(105deg, #f0efff, #f7f6ff);
+        box-shadow: 0 2px 6px rgb(61 48 154 / 4%);
+
+        > div {
+            display: grid;
+            gap: 3px;
+        }
+
+        strong {
+            color: #171831;
+            font-size: 17px;
+            font-weight: 750;
+            line-height: 1;
+        }
+    }
+
+    .total-icon {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        flex: 0 0 auto;
+        place-items: center;
+        color: #593cff;
+
+        svg {
+            width: 27px;
+            height: 27px;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.9;
+        }
+    }
+
+    .total-label {
+        color: #31334c;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .total-decoration {
+        width: 1px;
+        height: 38px;
+        margin-left: 52px;
+        background: #bcb2ff;
+    }
+
+    .interview-report-list {
+        display: grid;
+        gap: 8px;
+    }
+
+    .interview-report-card {
+        display: grid;
+        min-height: 79px;
+        grid-template-columns: 78px minmax(0, 1fr) minmax(135px, 184px) 1px 174px;
+        align-items: center;
+        gap: 18px;
+        padding: 10px 17px 10px 24px;
+        border: 1px solid #e7e4ff;
+        border-radius: 14px;
+        background: rgb(255 255 255 / 86%);
+        box-shadow: 0 2px 4px rgb(67 49 167 / 7%), 0 7px 20px rgb(67 49 167 / 3%);
+        transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+
+        &:hover {
+            border-color: #c6bcff;
+            box-shadow: 0 5px 16px rgb(67 49 167 / 10%);
+            transform: translateY(-1px);
+        }
+    }
+
+    .report-role-icon {
+        display: grid;
+        width: 64px;
+        height: 60px;
+        place-items: center;
+        border-radius: 17px;
+        background: linear-gradient(145deg, #f0edff, #e7e3ff);
+        color: #694dff;
+
+        svg {
+            width: 31px;
+            height: 31px;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.9;
+        }
+    }
+
+    .report-card-details {
+        min-width: 0;
+
+        h2 {
+            overflow: hidden;
+            margin: 0 0 2px;
+            color: #191a34;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.25px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        p {
+            overflow: hidden;
+            color: #515573;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .report-description {
+            margin-bottom: 2px;
+            font-size: 12px;
+            line-height: 1.35;
+        }
+
+        .report-created {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            line-height: 1.35;
+
+            svg {
+                width: 13px;
+                height: 13px;
+                flex: 0 0 auto;
+                stroke: currentColor;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                stroke-width: 1.9;
+            }
+        }
+    }
+
+    .report-match-badge {
+        display: inline-flex;
+        width: fit-content;
+        max-width: 100%;
+        min-height: 32px;
+        align-items: center;
+        justify-self: center;
+        gap: 7px;
+        padding: 0 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 650;
+        white-space: nowrap;
+
+        &.high {
+            background: #e4f8ef;
+            color: #087b40;
+        }
+
+        &.match {
+            background: #e7f0ff;
+            color: #2451b8;
+        }
+
+        &.pending {
+            background: #edf0ff;
+            color: #475b9d;
+        }
+    }
+
+    .report-divider {
+        width: 1px;
+        height: 36px;
+        background: #e1ddfa;
+    }
+
+    .view-report-button {
+        display: flex;
+        min-height: 36px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 0 16px;
+        border: 1px solid #6949ff;
+        border-radius: 999px;
+        background: #fff;
+        color: #4326ee;
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 650;
+        transition: background-color 150ms ease, color 150ms ease;
+
+        &:hover {
+            background: #5c3cff;
+            color: #fff;
+        }
+
+        &:focus-visible {
+            outline: 3px solid rgb(104 75 255 / 24%);
+            outline-offset: 2px;
+        }
+
+        span:last-child {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1;
+        }
+    }
+
+    .reports-count {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 17px;
+        margin-top: 22px;
+        color: #515573;
+        font-size: 12px;
+
+        span {
+            width: min(12vw, 130px);
+            height: 1px;
+            background: #dedaf5;
+        }
+    }
+
+    .report-state {
+        display: flex;
+        min-height: 190px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 24px;
+        border: 1px solid #e7e4ff;
+        border-radius: 14px;
+        background: #fff;
+        color: #515573;
+        text-align: center;
+
+        p {
+            font-size: 14px;
+        }
+    }
+
+    .report-loader {
+        width: 28px;
+        height: 28px;
+        border: 3px solid #e6e1ff;
+        border-top-color: #684bff;
+        border-radius: 50%;
+        animation: reports-spin 750ms linear infinite;
+    }
+
+    .error-state {
+        color: #8b2430;
+
+        button {
+            padding: 8px 15px;
+            border: 1px solid #8066ff;
+            border-radius: 999px;
+            background: #fff;
+            color: #4a2cf2;
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 650;
+        }
+    }
+
+    .empty-report-icon {
+        display: grid;
+        width: 52px;
+        height: 52px;
+        place-items: center;
+        border-radius: 16px;
+        background: #f0edff;
+        color: #6344ff;
+
+        svg {
+            width: 28px;
+            height: 28px;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+    }
+
+    .empty-state {
+        h2 {
+            color: #191a34;
+            font-size: 18px;
+        }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+            color: #4a2cf2;
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+        }
+    }
+}
+
+@keyframes reports-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 800px) {
+    .all-interviews-page {
+        padding: 18px 20px 26px;
+
+        .interview-report-card {
+            grid-template-columns: 62px minmax(0, 1fr) minmax(120px, 150px);
+            gap: 14px;
+            padding: 10px 14px;
+        }
+
+        .report-role-icon {
+            width: 56px;
+            height: 56px;
+        }
+
+        .report-divider {
+            display: none;
+        }
+
+        .view-report-button {
+            grid-column: 2 / 4;
+            justify-content: center;
+            gap: 9px;
+            min-height: 33px;
+        }
+    }
+}
+
+@media (max-width: 560px) {
+    .all-interviews-page {
+        padding: 16px 14px 24px;
+
+        .all-interviews-hero {
+            min-height: 168px;
+            align-items: flex-start;
+        }
+
+        .hero-copy {
+            padding-top: 3px;
+        }
+
+        .hero-copy > p {
+            max-width: 270px;
+            font-size: 14px;
+        }
+
+        .reports-art {
+            position: absolute;
+            right: -25px;
+            bottom: 0;
+            width: 190px;
+            height: 100px;
+            opacity: 0.55;
+        }
+
+        .art-document {
+            top: 7px;
+            right: 44px;
+            transform: scale(0.75) rotate(6deg);
+            transform-origin: top right;
+        }
+
+        .art-success {
+            top: 55px;
+            right: 30px;
+            transform: scale(0.8);
+        }
+
+        .art-sparkle {
+            display: none;
+        }
+
+        .reports-total {
+            min-height: 68px;
+            padding: 10px 16px;
+        }
+
+        .total-decoration {
+            margin-left: 18px;
+        }
+
+        .interview-report-card {
+            grid-template-columns: 46px minmax(0, 1fr) auto;
+            align-items: start;
+            gap: 9px 11px;
+            padding: 12px;
+        }
+
+        .report-role-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+
+            svg {
+                width: 23px;
+                height: 23px;
+            }
+        }
+
+        .report-card-details {
+            align-self: center;
+
+            h2 {
+                font-size: 14px;
+            }
+
+            .report-description {
+                font-size: 11px;
+            }
+
+            .report-created {
+                font-size: 10px;
+            }
+        }
+
+        .report-match-badge {
+            grid-column: 2;
+            grid-row: 2;
+            min-height: 28px;
+            justify-self: start;
+            font-size: 10px;
+        }
+
+        .view-report-button {
+            grid-column: 3;
+            grid-row: 2;
+            min-height: 30px;
+            padding: 0 11px;
+            font-size: 11px;
+        }
+
+        .reports-count {
+            gap: 9px;
+            font-size: 11px;
+
+            span {
+                width: 30px;
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .all-interviews-page *,
+    .all-interviews-page *::before,
+    .all-interviews-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
