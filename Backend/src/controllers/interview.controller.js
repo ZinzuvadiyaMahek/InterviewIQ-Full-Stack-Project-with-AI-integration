@@ -1,6 +1,6 @@
 const pdfParse = require("pdf-parse");
 const {generateInterviewReport , generateResumePdf} = require("../services/ai.service");
-const interviewReportModel = require("../models/interviewreport.model");
+const interviewReportModel = require("../models/interviewReport.model");
 
 /**
  * @description Controller to generate interview report by their fetched informations like resume , target job-description , self-description and save into database.
