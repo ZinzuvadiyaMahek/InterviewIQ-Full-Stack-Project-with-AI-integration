@@ -82,9 +82,9 @@ const generateReport = async ({
     try {
         const response = await getAllInterviewReports();
 
-        setReports(response.reports);
+        setReports(response.interviewReports || []);
 
-        return response.reports;
+        return response.interviewReports;
 
     } catch (err) {
         console.error("Failed to fetch interview reports:", err);
