@@ -76,7 +76,26 @@ function Home() {
 
     const handleGenerateReport = async () => {
         const resumeFile = resumeInputRef.current.files[0];
-        const data = await generateReport({jobDescription , selfDescription , resumeFile});
+        if (!resumeFile) {
+            setError("Please upload your resume.");
+            return;
+        }
+
+        if (!jobDescription.trim()) {
+            setError("Please enter the job description.");
+            return;
+        }
+
+        if (!selfDescription.trim()) {
+            setError("Please enter your self-description.");
+            return;
+        }
+
+        setError("");
+        const data = await generateReport({ jobDescription, selfDescription, resumeFile });
+        if (!data?._id) {
+            return;
+        }
         navigate(`/interview/${data._id}`);
     }
 
