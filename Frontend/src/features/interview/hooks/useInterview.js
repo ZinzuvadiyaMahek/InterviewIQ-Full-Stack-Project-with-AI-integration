@@ -12,21 +12,61 @@ export const useInterview = () => {
 
     const {loading , setLoading , report , setReport , reports , setReports} = context;
 
-    const generateReport = async ({jobDescription , selfDescription , resumeFile}) => {
-        setLoading(true);
-        let response = null;
+    // const generateReport = async ({jobDescription , selfDescription , resumeFile}) => {
+    //     setLoading(true);
+    //     let response = null;
 
-        try{
-            response = await generateInterviewReport({jobDescription , selfDescription , resumeFile});
-            setReport(response.interviewReport);
-        }catch(err){
-            console.log(err);
-        }finally{
-            setLoading(false);
+    //     try{
+    //         response = await generateInterviewReport({jobDescription , selfDescription , resumeFile});
+    //         setReport(response.interviewReport);
+    //     }catch(err){
+    //         console.log(err);
+    //     }finally{
+    //         setLoading(false);
+    //     }
+
+    //     return response.interviewReport;
+    // }
+
+
+const generateReport = async ({
+    jobDescription,
+    selfDescription,
+    resumeFile
+}) => {
+    setLoading(true);
+    setReport(null);
+
+    try {
+        const response = await generateInterviewReport({
+            jobDescription,
+            selfDescription,
+            resumeFile
+        });
+
+        if (!response?.interviewReport) {
+            throw new Error("Interview report not found in API response.");
         }
 
+        setReport(response.interviewReport);
+
         return response.interviewReport;
+
+    } catch (err) {
+        console.error(
+            "Generate Interview Report Error:",
+            err.response?.data || err.message
+        );
+
+        setReport(null);
+
+        return null;
+
+    } finally {
+        setLoading(false);
     }
+};
+
 
     // const getReportById = async ({interviewId}) => {
     //     setLoading(true);
