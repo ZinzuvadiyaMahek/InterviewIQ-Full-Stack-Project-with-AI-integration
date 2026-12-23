@@ -603,3 +603,29 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 12px 0;
+}
+
+.error-message svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: #dc2626;
+}
+
+.generate-report svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+}

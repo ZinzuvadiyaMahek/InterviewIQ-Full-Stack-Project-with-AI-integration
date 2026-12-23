@@ -957,3 +957,18 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+.download-resume {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        stroke: currentColor;
+        fill: none;
+    }
+}

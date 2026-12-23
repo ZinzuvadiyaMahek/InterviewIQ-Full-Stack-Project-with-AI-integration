@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import "../styles/Interview.scss";
 import {useInterview} from "../hooks/useInterview";
 import { useParams } from "react-router";
+import { Download } from "lucide-react";
 
 const sections = [
     { id: "technical", label: "Technical Questions", countKey: "technicalQuestions", icon: "code" },
@@ -302,6 +303,7 @@ function Interview() {
                             </p>
                         )}
                         <button onClick={() => { getResumePdfReport({ interviewId }) }} className="button primary-button download-resume" type="button" disabled={loading}>
+                            <Download size={19} />
                             {loading ? "Generating PDF..." : "Download Resume PDF"}
                         </button>
                     </section>
