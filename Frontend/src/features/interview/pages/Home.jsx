@@ -61,7 +61,7 @@ function InfoIcon() {
 
 function Home() {
 
-    const {loading , generateReport , reports , getReports} = useInterview();
+    const {loading , generateReport , reports , getReports , error , setError} = useInterview();
     const [jobDescription , setJobDescription] = useState("");
     const [selfDescription , setSelfDescription] = useState("");
     const [resumeFile, setResumeFile] = useState(null);
@@ -78,6 +78,29 @@ function Home() {
         const resumeFile = resumeInputRef.current.files[0];
         if (!resumeFile) {
             setError("Please upload your resume.");
+            return;
+        }
+
+        // 2. PDF format validation
+        if (
+            resumeFile.type !== "application/pdf" &&
+            !resumeFile.name.toLowerCase().endsWith(".pdf")
+        ) {
+            setError("Please upload your resume in PDF format.");
+            return;
+        }
+
+        // 3. Empty file validation
+        if (resumeFile.size === 0) {
+            setError("Your uploaded resume is empty.");
+            return;
+        }
+
+        // 4. File size validation (3 MB)
+        const maxSize = 3 * 1024 * 1024;
+
+        if (resumeFile.size > maxSize) {
+            setError("Resume file size must not exceed 3 MB.");
             return;
         }
 
@@ -207,7 +230,12 @@ function Home() {
                             />
                         </section>
 
-                        <div className="details-divider" aria-hidden="true" />
+                         <div className="details-divider" aria-hidden="true" />
+                         {error && (
+                             <p className="error-message" role="alert">
+                                 {error}
+                             </p>
+                         )}
                         <button onClick={handleGenerateReport} className="button primary-button generate-report" type="button">
                             <DocumentIcon />
                             <span>Generate Interview Report</span>

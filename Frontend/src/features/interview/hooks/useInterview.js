@@ -10,7 +10,7 @@ export const useInterview = () => {
         throw new Error("useInterview must be used within an InterviewProvider");
     }
 
-    const {loading , setLoading , report , setReport , reports , setReports} = context;
+    const {loading , setLoading , report , setReport , reports , setReports , error , setError , success , setSuccess} = context;
 
     // const generateReport = async ({jobDescription , selfDescription , resumeFile}) => {
     //     setLoading(true);
@@ -53,12 +53,13 @@ const generateReport = async ({
         return response.interviewReport;
 
     } catch (err) {
-        console.error(
-            "Generate Interview Report Error:",
-            err.response?.data || err.message
-        );
+        console.error("Generate Interview Report Error:", err);
 
-        setReport(null);
+        const message =
+            err.response?.data?.message ||
+            "Failed to generate your interview report. Please try again.";
+
+        setError(message);
 
         return null;
 
@@ -105,19 +106,58 @@ const generateReport = async ({
     }, []);
 
     const getReports = async () => {
+        try {
         setLoading(true);
-        let response = null;
+        setError("");
+        setSuccess("");
 
-        try{
-            response = await getAllInterviewReports();
-            setReports(response.interviewReports);
-            return response.interviewReports;
-        }catch(err){
-            console.log(err);
-        }finally{
-            setLoading(false);
+        const pdfBlob = await generateResumePdf({ interviewId });
+
+        // Create download URL
+        const url = window.URL.createObjectURL(pdfBlob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `InterviewIQ_Resume_${interviewId}.pdf`;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        window.URL.revokeObjectURL(url);
+
+        setSuccess("Your resume PDF has been downloaded successfully.");
+
+        return true;
+
+    } catch (err) {
+        console.error("Resume PDF Download Error:", err);
+
+        let message = "Unable to generate your resume PDF. Please try again.";
+
+        if (err.response?.data instanceof Blob) {
+            try {
+                const errorData = JSON.parse(
+                    await err.response.data.text()
+                );
+
+                message = errorData.message || message;
+
+            } catch {
+                // Keep default error message
+            }
+        } else {
+            message = err.response?.data?.message || message;
         }
+
+        setError(message);
+
+        return false;
+
+    } finally {
+        setLoading(false);
     }
+};
 
     const getResumePdfReport = async ({interviewId}) => {
         setLoading(true);
@@ -141,5 +181,5 @@ const generateReport = async ({
         }
     }
 
-    return {loading , report , reports , generateReport , getReportById , getReports , getResumePdfReport};
+    return {loading , report , reports , error ,  generateReport , getReportById , getReports , getResumePdfReport};
 }

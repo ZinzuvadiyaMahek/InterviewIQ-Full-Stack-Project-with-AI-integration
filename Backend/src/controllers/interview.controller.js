@@ -131,12 +131,22 @@ async function generateInterviewReportController(req, res) {
     } catch (err) {
         console.error("Generate Interview Report Error:", err);
 
+        const status = err.status || err.statusCode;
+
+        // Gemini high demand / rate limit
+        if (status === 503 || status === 429) {
+            return res.status(status).json({
+                success: false,
+                code: "AI_SERVICE_UNAVAILABLE",
+                message: "Our AI service is currently experiencing high demand. Please try again in a few minutes."
+            });
+        }
+
+        // Other server errors
         return res.status(500).json({
             success: false,
-            message: "Failed to generate interview report.",
-            error: process.env.NODE_ENV === "development"
-                ? err.message
-                : undefined
+            code: "REPORT_GENERATION_FAILED",
+            message: "Failed to generate your interview report. Please try again."
         });
     }
 }
@@ -145,28 +155,61 @@ async function generateInterviewReportController(req, res) {
 /**
  * @description Controller to generate resume pdf from user informations like resume , selfDescription , jobDescription.
  */
-async function generateResumePdfController(req , res){
-    const {interviewId} = req.params;
-    
-    const interviewReport = await interviewReportModel.findById(interviewId);
 
-    if(!interviewReport){
-        return res.status(404).json({
-            message: "Interview report not found!",
+async function generateResumePdfController(req, res) {
+    try {
+        const { interviewId } = req.params;
+
+        const interviewReport = await interviewReportModel.findOne({
+            _id: interviewId,
+            user: req.user.id
+        });
+
+        if (!interviewReport) {
+            return res.status(404).json({
+                success: false,
+                code: "REPORT_NOT_FOUND",
+                message: "Interview report not found!"
+            });
+        }
+
+        const { resume, jobDescription, selfDescription } = interviewReport;
+
+        const pdfBuffer = await generateResumePdf({
+            resume,
+            jobDescription,
+            selfDescription
+        });
+
+        res.set({
+            "Content-Type": "application/pdf",
+            "Content-Disposition": `attachment; filename=resume_${interviewId}.pdf`,
+            "Content-Length": pdfBuffer.length
+        });
+
+        return res.status(200).send(pdfBuffer);
+
+    } catch (err) {
+        console.error("Generate Resume PDF Error:", err);
+
+        const status = err.status || err.statusCode;
+
+        // Gemini high demand or rate limit
+        if (status === 503 || status === 429) {
+            return res.status(status).json({
+                success: false,
+                code: "AI_SERVICE_UNAVAILABLE",
+                message: "Our AI service is currently experiencing high demand. Please try again in a few minutes."
+            });
+        }
+
+        // Other errors
+        return res.status(500).json({
+            success: false,
+            code: "PDF_GENERATION_FAILED",
+            message: "Unable to generate your resume PDF. Please try again."
         });
     }
-
-    const {resume , jobDescription , selfDescription} = interviewReport;
-
-    const pdfBuffer = await generateResumePdf({resume , jobDescription , selfDescription});
-
-    res.set({
-        'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename=resume_${interviewId}.pdf`,
-        'Content-Length': pdfBuffer.length,
-    });
-
-    res.send(pdfBuffer);
 }
 
 module.exports = {generateInterviewReportController , getInterviewReportById , getAllInterviewReportsController , generateResumePdfController};

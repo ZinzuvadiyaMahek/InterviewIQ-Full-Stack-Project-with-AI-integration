@@ -7,9 +7,11 @@ export const InterviewProvider = ({children}) => {
     const [loading , setLoading] = useState(false);    // first set loading to false because no operations running right now. If any operation starts then it sets to true and it remains true untill response received either success or failure from backend and after that it sets to false again.
     const [report , setReport] = useState(null);
     const [reports , setReports] = useState([]);
+    const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
 
     return (
-        <InterviewContext.Provider value={{loading , setLoading , report , setReport , reports , setReports}}>
+        <InterviewContext.Provider value={{loading , setLoading , report , setReport , reports , setReports , error , setError , success, setSuccess}}>
             {children}
         </InterviewContext.Provider>
     )

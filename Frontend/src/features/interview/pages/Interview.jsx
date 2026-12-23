@@ -124,7 +124,7 @@ function Interview() {
 
     const { interviewId } = useParams();
 
-    const { report, getReportById , loading , getResumePdfReport} = useInterview();
+    const { report, getReportById , loading , getResumePdfReport , success , error} = useInterview();
 
     const [activeSection, setActiveSection] = useState("technical");
     const [answersVisible, setAnswersVisible] = useState(true);
@@ -290,8 +290,19 @@ function Interview() {
                         ) : (
                             <p className="insights-empty">No skill gaps listed.</p>
                         )}
-                        <button onClick={() => {getResumePdfReport({interviewId})}} className="button primary-button download-resume" type="button">
-                            Download Resume PDF
+                        {error && (
+                            <p className="error-message" role="alert">
+                                {error}
+                            </p>
+                        )}
+
+                        {success && (
+                            <p className="success-message" role="status">
+                                {success}
+                            </p>
+                        )}
+                        <button onClick={() => { getResumePdfReport({ interviewId }) }} className="button primary-button download-resume" type="button" disabled={loading}>
+                            {loading ? "Generating PDF..." : "Download Resume PDF"}
                         </button>
                     </section>
                 </aside>
