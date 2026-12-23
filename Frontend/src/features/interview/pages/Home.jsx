@@ -5,14 +5,14 @@ import {useInterview} from "../hooks/useInterview";
 import {useNavigate} from "react-router";
 import { Sparkles } from "lucide-react";
 
-// function DocumentIcon() {
-//     return (
-//         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-//             <path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" />
-//             <path d="M14 3.75v4h4M9 12h6M9 15.5h6" />
-//         </svg>
-//     );
-// }
+function DocumentIcon() {
+    return (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" />
+            <path d="M14 3.75v4h4M9 12h6M9 15.5h6" />
+        </svg>
+    );
+}
 
 function BriefcaseIcon() {
     return (
