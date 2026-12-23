@@ -33,37 +33,37 @@ const interviewReportModel = require("../models/interviewReport.model");
 //     })
 // }
 
-// /**
-//  * @description Controller to find interview report from database of interview id which is came from request parameter. 
-//  */
-// async function getInterviewReportById(req , res) {
-//     const {interviewId} = req.params;
+/**
+ * @description Controller to find interview report from database of interview id which is came from request parameter. 
+ */
+async function getInterviewReportById(req , res) {
+    const {interviewId} = req.params;
 
-//     const interviewReport = await interviewReportModel.findOne({_id : interviewId , user: req.user.id});
+    const interviewReport = await interviewReportModel.findOne({_id : interviewId , user: req.user.id});
 
-//     if(!interviewReport){
-//         return res.status(404).json({
-//             message: "Interview report not found!",
-//         });
-//     }
+    if(!interviewReport){
+        return res.status(404).json({
+            message: "Interview report not found!",
+        });
+    }
 
-//     res.status(200).json({
-//         message: "Interview report fetched successfully",
-//         interviewReport
-//     });
-// }
+    res.status(200).json({
+        message: "Interview report fetched successfully",
+        interviewReport
+    });
+}
 
-// /**
-//  * @description Controller to get all interview reports of logged in user.
-//  */
-// async function getAllInterviewReportsController(req , res){
-//     const interviewReports = await interviewReportModel.find({user: req.user.id}).sort({createdAt : -1}).select("-resume -selfDescription -jobDescription -__v -technicalQuestions -behaviouralQuestions -skillGaps -preparationPlan");
+/**
+ * @description Controller to get all interview reports of logged in user.
+ */
+async function getAllInterviewReportsController(req , res){
+    const interviewReports = await interviewReportModel.find({user: req.user.id}).sort({createdAt : -1}).select("-resume -selfDescription -jobDescription -__v -technicalQuestions -behaviouralQuestions -skillGaps -preparationPlan");
 
-//     res.status(200).json({
-//         message: "All interview reports generate successfully",
-//         interviewReports,
-//     });
-// }
+    res.status(200).json({
+        message: "All interview reports generate successfully",
+        interviewReports,
+    });
+}
 
 async function generateInterviewReportController(req, res) {
     try {
