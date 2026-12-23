@@ -1,6 +1,7 @@
 import { generateInterviewReport , getInterviewReportById , getAllInterviewReports , generateResumePdf} from "../services/interview.api";
 import { InterviewContext } from "../styles/interview.context"
 import {useContext , useCallback} from "react";
+import {useState} from "react";
 
 export const useInterview = () => {
 
