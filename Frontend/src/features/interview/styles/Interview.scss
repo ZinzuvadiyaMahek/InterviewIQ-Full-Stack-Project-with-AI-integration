@@ -348,7 +348,6 @@
         flex-direction: column;
         gap: 12px;
         overflow-y: auto;
-        overscroll-behavior: contain;
         padding: 1px 5px 2px 1px;
         scrollbar-color: #c9c1ef transparent;
         scrollbar-width: thin;
@@ -470,7 +469,6 @@
         flex-direction: column;
         margin: 0;
         overflow-y: auto;
-        overscroll-behavior: contain;
         padding: 2px 5px 2px 1px;
         list-style: none;
         scrollbar-color: #c9c1ef transparent;
@@ -694,7 +692,6 @@
         overflow-y: auto;
         padding: 0 4px 0 0;
         list-style: none;
-        overscroll-behavior: contain;
         scrollbar-color: #c9c1ef transparent;
         scrollbar-width: thin;
 
