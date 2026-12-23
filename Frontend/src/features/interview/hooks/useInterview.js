@@ -10,23 +10,9 @@ export const useInterview = () => {
         throw new Error("useInterview must be used within an InterviewProvider");
     }
 
-    const {loading , setLoading , report , setReport , reports , setReports , error , setError , success , setSuccess} = context;
+    const {loading , setLoading , report , setReport , reports , setReports , pdfLoading, setPdfLoading, pdfError, setPdfError, pdfSuccess, setPdfSuccess} = context;
 
-    // const generateReport = async ({jobDescription , selfDescription , resumeFile}) => {
-    //     setLoading(true);
-    //     let response = null;
-
-    //     try{
-    //         response = await generateInterviewReport({jobDescription , selfDescription , resumeFile});
-    //         setReport(response.interviewReport);
-    //     }catch(err){
-    //         console.log(err);
-    //     }finally{
-    //         setLoading(false);
-    //     }
-
-    //     return response.interviewReport;
-    // }
+    const [error, setError] = useState("");
 
 
 const generateReport = async ({
@@ -35,6 +21,7 @@ const generateReport = async ({
     resumeFile
 }) => {
     setLoading(true);
+    setError("");
     setReport(null);
 
     try {
@@ -68,23 +55,6 @@ const generateReport = async ({
     }
 };
 
-
-    // const getReportById = async ({interviewId}) => {
-    //     setLoading(true);
-    //     let response = null;
-
-    //     try{
-    //         response = await getInterviewReportById({interviewId});
-    //         setReport(response.interviewReport);
-    //     }catch(err){
-    //         console.log(err);
-    //     }finally{
-    //         setLoading(false);
-    //     }
-
-    //     return response.interviewReport;
-    // }
-
     const getReportById = useCallback(async ({ interviewId }) => {
         setLoading(true);
         let response = null;
@@ -106,53 +76,21 @@ const generateReport = async ({
     }, []);
 
     const getReports = async () => {
-        try {
-        setLoading(true);
-        setError("");
-        setSuccess("");
+    setLoading(true);
 
-        const pdfBlob = await generateResumePdf({ interviewId });
+    try {
+        const response = await getAllInterviewReports();
 
-        // Create download URL
-        const url = window.URL.createObjectURL(pdfBlob);
+        setReports(response.reports);
 
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `InterviewIQ_Resume_${interviewId}.pdf`;
-
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-        window.URL.revokeObjectURL(url);
-
-        setSuccess("Your resume PDF has been downloaded successfully.");
-
-        return true;
+        return response.reports;
 
     } catch (err) {
-        console.error("Resume PDF Download Error:", err);
+        console.error("Failed to fetch interview reports:", err);
 
-        let message = "Unable to generate your resume PDF. Please try again.";
+        setReports([]);
 
-        if (err.response?.data instanceof Blob) {
-            try {
-                const errorData = JSON.parse(
-                    await err.response.data.text()
-                );
-
-                message = errorData.message || message;
-
-            } catch {
-                // Keep default error message
-            }
-        } else {
-            message = err.response?.data?.message || message;
-        }
-
-        setError(message);
-
-        return false;
+        return [];
 
     } finally {
         setLoading(false);
@@ -160,26 +98,62 @@ const generateReport = async ({
 };
 
     const getResumePdfReport = async ({interviewId}) => {
-        setLoading(true);
-        let response = null;
         
-        try{    
-            response = await generateResumePdf({interviewId});
-            const url = window.URL.createObjectURL(new Blob([response] , { type: 'application/pdf' }));
-            const link = document.createElement('a');
+        setPdfLoading(true);
+        setPdfError("");
+        setPdfSuccess("");
+        
+        try {
+            const pdfBlob = await generateResumePdf({ interviewId });
+
+            const url = window.URL.createObjectURL(pdfBlob);
+
+            const link = document.createElement("a");
             link.href = url;
-            link.setAttribute('download', `resume_${interviewId}.pdf`);
+            link.download = `InterviewIQ_Resume_${interviewId}.pdf`;
+
             document.body.appendChild(link);
             link.click();
             link.remove();
-            // document.body.removeChild(link);
-             window.URL.revokeObjectURL(url);
-        }catch(err){
-            console.log(err);
-        }finally{
-            setLoading(false);
-        }
-    }
 
-    return {loading , report , reports , error ,  generateReport , getReportById , getReports , getResumePdfReport};
+            // Release the temporary object URL
+            setTimeout(() => {
+                window.URL.revokeObjectURL(url);
+            }, 1000);
+
+            setPdfSuccess("Your resume PDF download has started.");
+
+            return true;
+
+        } catch (err) {
+            console.error("Resume PDF Download Error:", err);
+
+            let message =
+                "Unable to generate your resume PDF. Please try again.";
+
+            if (err.response?.data instanceof Blob) {
+                try {
+                    const errorData = JSON.parse(
+                        await err.response.data.text()
+                    );
+
+                    message = errorData.message || message;
+
+                } catch(e) {
+                    console.error("Error parsing error response:", e);
+                }
+            }else {
+                message = err.response?.data?.message || message;
+            }
+            
+            setPdfError(message);
+
+            return false;
+            
+        } finally {
+            setPdfLoading(false);
+        }
+    };
+
+    return {loading , report , reports , error ,  generateReport , getReportById , getReports , getResumePdfReport , pdfLoading, pdfError, pdfSuccess};
 }

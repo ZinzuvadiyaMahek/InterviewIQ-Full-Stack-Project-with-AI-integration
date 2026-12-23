@@ -125,7 +125,7 @@ function Interview() {
 
     const { interviewId } = useParams();
 
-    const { report, getReportById , loading , getResumePdfReport , success , error} = useInterview();
+    const { report, getReportById , loading , getResumePdfReport , pdfLoading, pdfError, pdfSuccess} = useInterview();
 
     const [activeSection, setActiveSection] = useState("technical");
     const [answersVisible, setAnswersVisible] = useState(true);
@@ -291,20 +291,22 @@ function Interview() {
                         ) : (
                             <p className="insights-empty">No skill gaps listed.</p>
                         )}
-                        {error && (
-                            <p className="error-message" role="alert">
-                                {error}
-                            </p>
-                        )}
+                        {pdfError && (
+    <p className="error-message" role="alert">
+        <CircleAlert size={18} />
+        {pdfError}
+    </p>
+)}
 
-                        {success && (
-                            <p className="success-message" role="status">
-                                {success}
-                            </p>
-                        )}
-                        <button onClick={() => { getResumePdfReport({ interviewId }) }} className="button primary-button download-resume" type="button" disabled={loading}>
+{pdfSuccess && (
+    <p className="success-message" role="status">
+        <CircleCheck size={18} />
+        {pdfSuccess}
+    </p>
+)}
+                        <button onClick={() => { getResumePdfReport({ interviewId }) }} className="button primary-button download-resume" type="button" disabled={loading || pdfLoading}>
                             <Download size={19} />
-                            {loading ? "Generating PDF..." : "Download Resume PDF"}
+                            {pdfLoading ? "Generating PDF..." : "Download Resume PDF"}
                         </button>
                     </section>
                 </aside>

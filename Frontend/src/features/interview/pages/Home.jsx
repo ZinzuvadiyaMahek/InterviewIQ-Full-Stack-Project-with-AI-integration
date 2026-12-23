@@ -5,14 +5,14 @@ import {useInterview} from "../hooks/useInterview";
 import {useNavigate} from "react-router";
 import { Sparkles } from "lucide-react";
 
-function DocumentIcon() {
-    return (
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-            <path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" />
-            <path d="M14 3.75v4h4M9 12h6M9 15.5h6" />
-        </svg>
-    );
-}
+// function DocumentIcon() {
+//     return (
+//         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+//             <path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" />
+//             <path d="M14 3.75v4h4M9 12h6M9 15.5h6" />
+//         </svg>
+//     );
+// }
 
 function BriefcaseIcon() {
     return (
@@ -70,7 +70,7 @@ function ErrorIcon() {
 
 function Home() {
 
-    const {loading , generateReport , reports , getReports} = useInterview();
+    const {loading , generateReport , reports , getReports , error : generationError} = useInterview();
     const [jobDescription , setJobDescription] = useState("");
     const [selfDescription , setSelfDescription] = useState("");
     const [resumeFile, setResumeFile] = useState(null);
@@ -127,6 +127,10 @@ function Home() {
         setError("");
         const data = await generateReport({ jobDescription, selfDescription, resumeFile });
         if (!data?._id) {
+            setResumeFile(null);
+            if (resumeInputRef.current) {
+                resumeInputRef.current.value = "";
+            }
             return;
         }
         navigate(`/interview/${data._id}`);
@@ -241,14 +245,13 @@ function Home() {
                         </section>
 
                          <div className="details-divider" aria-hidden="true" />
-                         {error && (
-                             <p className="error-message" role="alert" style={{color: "red"}}>
-                                <ErrorIcon/>
-                                 {error}
+                         {(error || generationError) && (
+                             <p className="error-message" role="alert">
+                                 <ErrorIcon />
+                                 {error || generationError}
                              </p>
                          )}
-                        <button onClick={handleGenerateReport} className="button primary-button generate-report" type="button" disabled={loading}>
-                            <DocumentIcon />
+                         <button onClick={handleGenerateReport} className="button primary-button generate-report" type="button" disabled={loading}>
                             <Sparkles size={19} />
                             <span>Generate Interview Report</span>
                             <span className="button-arrow" aria-hidden="true">→</span>
