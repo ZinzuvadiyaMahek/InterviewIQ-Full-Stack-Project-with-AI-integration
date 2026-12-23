@@ -61,11 +61,12 @@ function InfoIcon() {
 
 function Home() {
 
-    const {loading , generateReport , reports , getReports , error , setError} = useInterview();
+    const {loading , generateReport , reports , getReports} = useInterview();
     const [jobDescription , setJobDescription] = useState("");
     const [selfDescription , setSelfDescription] = useState("");
     const [resumeFile, setResumeFile] = useState(null);
     const resumeInputRef = useRef();
+    const [error , setError] = useState("");
 
     const navigate = useNavigate();
 
@@ -232,11 +233,11 @@ function Home() {
 
                          <div className="details-divider" aria-hidden="true" />
                          {error && (
-                             <p className="error-message" role="alert">
+                             <p className="error-message" role="alert" style={{color: "red"}}>
                                  {error}
                              </p>
                          )}
-                        <button onClick={handleGenerateReport} className="button primary-button generate-report" type="button">
+                        <button onClick={handleGenerateReport} className="button primary-button generate-report" type="button" disabled={loading}>
                             <DocumentIcon />
                             <span>Generate Interview Report</span>
                             <span className="button-arrow" aria-hidden="true">→</span>
