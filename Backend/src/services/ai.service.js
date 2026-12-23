@@ -380,11 +380,16 @@ async function generatePdfFromHtml(htmlContent) {
 
 async function generateResumePdf({ resume, selfDescription, jobDescription }) {
 
-    const resumePdfSchema = z.object({
-        html: z.string().describe("The HTML content of the resume to be converted into PDF format."),
-    })
+    // const resumePdfSchema = z.object({
+    //     html: z.string().describe("The HTML content of the resume to be converted into PDF format."),
+    // })
 
-    const prompt = `Generate a resume in HTML format based on the following information:
+    try {
+        if (!process.env.GOOGLE_GENAI_API_KEY) {
+            throw new Error("Gemini API key is missing.");
+        }
+
+        const prompt = `Generate a resume in HTML format based on the following information:
 Resume: ${resume}
 Self Description: ${selfDescription}
 Job Description: ${jobDescription}
@@ -497,28 +502,69 @@ Before producing the output, verify:
 
 ### OUTPUT INSTRUCTIONS
 
-Return ONLY the complete HTML5 document with embedded CSS.
+Return ONLY a valid JSON object matching this structure:
 
-Do not include Markdown code fences, explanations, analysis, comments outside the HTML, or a separate match report.
+{
+    "html": "<complete HTML5 document with embedded CSS>"
+}
 
-The final output must be ready to render directly using Puppeteer.
+The html property must contain the complete HTML5 document.
 
----`
+Do not include Markdown code fences or explanations outside the JSON object.`
 
-    const response = await ai.models.generateContent({
-        model: "gemini-3.5-flash-lite",
-        contents: prompt,
-        config: {
-            responseMimeType: "application/json",
-            responseSchema: zodToJsonSchema(resumePdfSchema),
+        // const response = await ai.models.generateContent({
+        //     model: "gemini-3.5-flash-lite",
+        //     contents: prompt,
+        //     config: {
+        //         responseMimeType: "application/json",
+        //         responseJsonSchema: zodToJsonSchema(resumePdfSchema),
+        //         maxOutputTokens: 1000
+        //     }
+        // });
+
+        const response = await ai.models.generateContent({
+            model: "gemini-3.5-flash-lite",
+            contents: prompt,
+            config: {
+                responseMimeType: "application/json",
+                responseJsonSchema: {
+                    type: "object",
+                    properties: {
+                        html: {
+                            type: "string"
+                        }
+                    },
+                    required: ["html"]
+                },
+                maxOutputTokens: 10000
+            }
+        });
+
+        if (!response.text) {
+            throw new Error("Gemini returned an empty response.");
         }
-    });
 
-    const jsonContent = JSON.parse(response.text);
 
-    const pdfBuffer = await generatePdfFromHtml(jsonContent.html);
-    
-    return pdfBuffer;
+        const jsonContent = JSON.parse(response.text);
+
+        if (
+            !jsonContent.html ||
+            typeof jsonContent.html !== "string"
+        ) {
+            throw new Error("Generated HTML is missing or invalid.");
+        }
+
+        const pdfBuffer = await generatePdfFromHtml(jsonContent.html);
+
+        if (!Buffer.isBuffer(pdfBuffer)) {
+            throw new Error("Invalid PDF buffer generated.");
+        }
+
+        return pdfBuffer;
+    } catch (error) {
+        console.error("Resume PDF Generation Failed:", error);
+        throw error;
+    }
 }
 
 // 5. Export Function
