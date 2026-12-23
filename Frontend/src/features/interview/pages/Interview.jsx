@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import "../styles/Interview.scss";
 import {useInterview} from "../hooks/useInterview";
 import { useParams } from "react-router";
-import { Download } from "lucide-react";
+import { Download , CircleAlert, CircleCheck } from "lucide-react";
 
 const sections = [
     { id: "technical", label: "Technical Questions", countKey: "technicalQuestions", icon: "code" },
